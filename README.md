@@ -1,16 +1,59 @@
-# React + Vite
+# E-Library
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Landing page untuk aplikasi perpustakaan digital sekolah. Awalnya proyek magang, sekarang saya rapikan dan lanjutkan sebagai portofolio frontend.
 
-Currently, two official plugins are available:
+![Beranda](docs/beranda.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Isi
 
-## React Compiler
+- **Beranda**: marquee sampul buku, logo berputar, daftar fitur dengan animasi Lottie, bagian tentang, buku populer, testimoni (carousel), FAQ, dan ajakan unduh aplikasi.
+- **Katalog** (`/katalog`): cari buku berdasarkan judul, filter kategori dan jenjang (SD, SMP, SMA), urutkan, lalu buka detail buku. Filter tersimpan di URL, jadi hasil pencarian bisa dibagikan.
+- **Masuk dan Daftar** (`/masuk`, `/daftar`): form dengan validasi dan indikator kekuatan kata sandi.
+- Halaman 404.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Belum ada backend. Data buku, testimoni, dan login masih data contoh untuk keperluan demo.
 
-## Expanding the ESLint configuration
+![Katalog](docs/katalog.png)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Teknologi
+
+- React 18 + Vite
+- Tailwind CSS
+- React Router
+- Framer Motion dan Lottie untuk animasi
+- Embla Carousel untuk testimoni
+
+## Menjalankan
+
+Butuh Node.js 18 ke atas.
+
+```bash
+npm install
+npm run dev
+```
+
+Lalu buka `http://localhost:5173`.
+
+Untuk build produksi:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Struktur folder
+
+```
+src/
+  assets/        sampul buku, logo, file animasi Lottie
+  components/    navbar, footer, kartu buku, modal
+    home/        bagian-bagian halaman beranda
+  context/       notifikasi (toast)
+  data/          data buku untuk katalog
+  pages/         Beranda, Katalog, Masuk/Daftar, 404
+  styles/        CSS global
+```
+
+## Catatan
+
+Sampul buku dipakai hanya untuk keperluan tampilan portofolio dan tetap milik penerbitnya masing-masing.
