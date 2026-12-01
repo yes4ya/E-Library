@@ -1,130 +1,69 @@
-import { motion } from 'framer-motion';
-import { Facebook, Twitter, Send } from 'lucide-react';
-import ebookLogo from '../assets/ebooklogo.png';
+import { Link, useLocation } from "react-router-dom";
+import { Logo, goToSection } from "./ui";
+
+const COLUMNS = [
+  {
+    title: "Jelajahi",
+    links: [
+      { label: "Beranda", to: "/" },
+      { label: "Katalog Buku", to: "/katalog" },
+      { label: "Fitur", to: "/#fitur" },
+      { label: "Tentang", to: "/#tentang" },
+    ],
+  },
+  {
+    title: "Kategori",
+    links: [
+      { label: "Cerita Anak", to: "/katalog?kategori=Cerita%20Anak" },
+      { label: "Pelajaran", to: "/katalog?kategori=Pelajaran" },
+      { label: "Pengetahuan", to: "/katalog?kategori=Pengetahuan" },
+    ],
+  },
+  {
+    title: "Bantuan",
+    links: [
+      { label: "FAQ", to: "/#faq" },
+      { label: "Testimoni", to: "/#testimoni" },
+      { label: "Unduh Aplikasi", to: "/#unduh" },
+      { label: "Masuk", to: "/masuk" },
+    ],
+  },
+];
 
 export function Footer() {
+  const { pathname } = useLocation();
   return (
-    <motion.footer
-      className="
-        relative bg-gradient-to-r from-blue-900 via-blue-800 to-blue-700
-        text-white font-sans
-      "
-      initial={{ y: 50, opacity: 0 }}
-      whileInView={{ y: 0, opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-    >
-      <div className="container py-16 grid lg:grid-cols-4 gap-12">
-        {/* Brand */}
-        <motion.div
-          className="space-y-6"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-        >
-          <div className="flex items-center gap-3">
-            <img
-              src={ebookLogo}
-              alt="E-Book Logo"
-              className="w-10 h-10 rounded-lg object-contain"
-            />
-            <h4 className="text-[20px] font-bold">E‑Book</h4>
-          </div>
-          <p className="text-[14px] leading-relaxed text-gray-200">
-            Solusi literasi digital untuk pembaca modern.
-          </p>
-          <div className="flex gap-4">
-            {[Facebook, Twitter, Send].map((Icon, i) => (
-              <motion.a
-                key={i}
-                href="#"
-                whileHover={{ scale: 1.15 }}
-                className="hover:text-secondary-yellow transition-colors"
-              >
-                <Icon className="w-5 h-5" />
-              </motion.a>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Produk */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-        >
-          <h5 className="text-[18px] font-semibold mb-6">Produk</h5>
-          <ul className="space-y-3">
-            {['Fitur', 'Harga', 'Demo', 'FAQ'].map((item, i) => (
-              <li key={i}>
-                <motion.a
-                  href="#"
-                  whileHover={{ x: 5 }}
-                  className="group text-[14px] transition-colors hover:text-secondary-yellow relative"
-                >
-                  {item}
-                  <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-secondary-yellow transition-all group-hover:w-full"></span>
-                </motion.a>
-              </li>
-            ))}
-          </ul>
-        </motion.div>
-
-        {/* Perusahaan */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-        >
-          <h5 className="text-[18px] font-semibold mb-6">Perusahaan</h5>
-          <ul className="space-y-3">
-            {['Tentang Kami', 'Blog', 'Karir', 'Kontak'].map((item, i) => (
-              <li key={i}>
-                <motion.a
-                  href="#"
-                  whileHover={{ x: 5 }}
-                  className="group text-[14px] transition-colors hover:text-secondary-yellow relative"
-                >
-                  {item}
-                  <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-secondary-yellow transition-all group-hover:w-full"></span>
-                </motion.a>
-              </li>
-            ))}
-          </ul>
-        </motion.div>
-
-        {/* Legal */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-        >
-          <h5 className="text-[18px] font-semibold mb-6">Legal</h5>
-          <ul className="space-y-3">
-            {['Privasi', 'Syarat & Ketentuan', 'Kebijakan Cookie'].map((item, i) => (
-              <li key={i}>
-                <motion.a
-                  href="#"
-                  whileHover={{ x: 5 }}
-                  className="group text-[14px] transition-colors hover:text-secondary-yellow relative"
-                >
-                  {item}
-                  <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-secondary-yellow transition-all group-hover:w-full"></span>
-                </motion.a>
-              </li>
-            ))}
-          </ul>
-        </motion.div>
-      </div>
-
-      {/* Divider + Copyright */}
-      <div className="border-t border-white/20 mt-8">
-        <div className="container py-6 text-center">
-          <p className="text-[13px] text-gray-300">
-            © 2025 E‑Book. All rights reserved.
+    <footer className="bg-primary-950 text-white">
+      <div className="container grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-5">
+        <div className="space-y-5 lg:col-span-2">
+          <Logo light />
+          <p className="max-w-xs text-sm leading-relaxed text-primary-200">
+            Perpustakaan digital untuk pelajar Indonesia. Baca buku cerita dan pelajaran kapan saja, di perangkat apa saja.
           </p>
         </div>
+
+        {COLUMNS.map((col) => (
+          <div key={col.title}>
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary-300">{col.title}</p>
+            <ul className="mt-5 space-y-3">
+              {col.links.map((l) => (
+                <li key={l.label}>
+                  <Link to={l.to} onClick={(e) => goToSection(e, l.to, pathname)} className="inline-block py-1 text-[15px] text-primary-100 transition-colors hover:text-white">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-    </motion.footer>
+
+      <div className="border-t border-white/10">
+        <div className="container flex flex-col items-center justify-between gap-2 py-6 text-[13px] text-primary-300 sm:flex-row">
+          <p>© {new Date().getFullYear()} E-Library. Proyek portofolio frontend.</p>
+          <p>Dibuat dengan React, Tailwind CSS &amp; Framer Motion</p>
+        </div>
+      </div>
+    </footer>
   );
 }

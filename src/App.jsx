@@ -1,69 +1,48 @@
-import { Navbar } from './components/Navbar';
-import { MarqueeImages } from './components/MarqueeImages';
-import { LandingHero } from './components/LandingHero';
-import { FeaturesSection } from './components/FeaturesSection';
-import { AboutSection } from './components/AboutSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
-import { Footer } from './components/Footer';
-import { FloatingLogo } from './components/FloatingLogo';
-import { DownloadSection } from './components/DownloadSection';
+import { useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { Navbar } from "./components/Navbar";
+import { Footer } from "./components/Footer";
+import { ToastProvider } from "./context/ToastContext";
+import Home from "./pages/Home";
+import Catalog from "./pages/Catalog";
+import Auth from "./pages/Auth";
+import NotFound from "./pages/NotFound";
+
+/** Scroll ke atas saat pindah halaman, atau ke section jika URL punya #hash. */
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const id = decodeURIComponent(hash.slice(1));
+      const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 60);
+      return () => clearTimeout(t);
+    }
+    window.scrollTo({ top: 0 });
+  }, [pathname, hash]);
+  return null;
+}
 
 export default function App() {
+  const { pathname } = useLocation();
+  const bare = pathname === "/masuk" || pathname === "/daftar";
+
   return (
-    <div className="min-h-screen scroll-smooth bg-white">
-      <Navbar />
-
-      <main className="space-y-0">
-        {/* Hero Section = Beranda */}
-        <section
-          id="beranda"
-          className="relative w-full bg-white overflow-visible h-auto lg:h-screen"
-        >
-          {/* Marquee */}
-          <div className="lg:h-[60%] relative">
-            <MarqueeImages />
-            {/* Fade putih tebal */}
-            <div
-              className="absolute bottom-0 left-0 w-full h-40
-                         bg-gradient-to-t from-white via-white/10 to-transparent
-                         pointer-events-none z-30"
-            />
-          </div>
-
-          {/* Logo muter */}
-          <FloatingLogo />
-
-          {/* Hero teks */}
-          <div className="flex items-center z-10 pb-8 lg:pb-12">
-            <LandingHero />
-          </div>
-        </section>
-
-        {/* Fitur */}
-        <section id="fitur" className="relative z-20 bg-white">
-          <FeaturesSection />
-        </section>
-
-        {/* Tentang */}
-        <section id="tentang" className="relative z-20 bg-white">
-          <AboutSection />
-        </section>
-
-        {/* Testimoni */}
-        <section id="testimoni" className="relative z-20 bg-white">
-          <TestimonialsSection />
-        </section>
-
-        {/* Download */}
-        <section id="download" className="relative z-20 bg-white">
-          <DownloadSection />
-        </section>
+    <ToastProvider>
+      <ScrollManager />
+      <a href="#konten" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-card">
+        Lewati ke konten
+      </a>
+      {!bare && <Navbar />}
+      <main id="konten">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/katalog" element={<Catalog />} />
+          <Route path="/masuk" element={<Auth mode="login" />} />
+          <Route path="/daftar" element={<Auth mode="register" />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
-
-      {/* Footer background pastel */}
-      <div className="absolute bottom-0 left-0 w-full h-64 bg-gradient-to-t from-[#FFF9E6] via-[#FFF9E6] to-white -z-10" />
-
-      <Footer />
-    </div>
+      {!bare && <Footer />}
+    </ToastProvider>
   );
 }
