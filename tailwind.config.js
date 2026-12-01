@@ -1,173 +1,78 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,jsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
-      // 🎨 Warna brand Erlangga + bulatan logo
+      // 🎨 Palet E-Library: indigo (utama) + amber (aksen) + ink (teks)
       colors: {
-        'brand-blue': '#324da1',
-        'primary-blue': '#0647A3',
-        'primary-blue-bg': '#F3F6FF',
-        'secondary-yellow': '#F7941E',
-        'secondary-yellow-bg': '#FFF6EB',
-        'secondary-red': '#FF4B4B',
-        'secondary-red-bg': '#FFF5F5',
-        'secondary-green': '#05AF49',
-        'secondary-green-bg': '#E9FFF2',
+        primary: {
+          50: "#EEF2FF",
+          100: "#E0E7FF",
+          200: "#C7D2FE",
+          300: "#A5B4FC",
+          400: "#818CF8",
+          500: "#6366F1",
+          600: "#4F46E5",
+          700: "#4338CA",
+          800: "#3730A3",
+          900: "#312E81",
+          950: "#1E1B4B",
+        },
+        accent: {
+          50: "#FFFBEB",
+          100: "#FEF3C7",
+          200: "#FDE68A",
+          300: "#FCD34D",
+          400: "#FBBF24",
+          500: "#F59E0B",
+          600: "#D97706",
+          700: "#B45309",
+        },
+        ink: {
+          DEFAULT: "#0F172A",
+          soft: "#334155",
+          muted: "#64748B",
+        },
+        cream: "#FFF7E6",
       },
 
       fontFamily: {
-        sans: [
-          'SF Pro Display',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          'Segoe UI',
-          'Roboto',
-          'sans-serif',
-        ],
+        sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
       },
 
       container: {
         center: true,
-        padding: {
-          DEFAULT: '1.5rem',
-          sm: '2rem',
-          lg: '4rem',
-          xl: '5rem',
-          '2xl': '6rem',
-        },
-      },
-
-      keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0%)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        'marquee-reverse': {
-          "0%": { transform: "translateX(-50%)" },
-          "100%": { transform: "translateX(0%)" },
-        },
-        spin: {
-          from: { transform: 'rotate(0deg)' },
-          to: { transform: 'rotate(360deg)' },
-        },
-        'spin-reverse': {
-          from: { transform: 'rotate(360deg)' },
-          to: { transform: 'rotate(0deg)' },
-        },
-
-        // 🌈 Gradient bergerak
-        'gradient-x': {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        },
-        'gradient-y': {
-          '0%, 100%': { backgroundPosition: '50% 0%' },
-          '50%': { backgroundPosition: '50% 100%' },
-        },
-        'gradient-xy': {
-          '0%, 100%': { backgroundPosition: '0% 0%' },
-          '50%': { backgroundPosition: '100% 100%' },
-        },
-
-        // 🌊 Wave divider
-        wave: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-100%)' },
-        },
-      },
-
-      animation: {
-        // 🏃 Marquee variasi speed
-        'marquee-fast': "marquee 15s linear infinite",
-        'marquee-medium': "marquee 25s linear infinite",
-        'marquee-slow': "marquee 40s linear infinite",
-        'marquee-reverse-fast': "marquee-reverse 15s linear infinite",
-        'marquee-reverse-medium': "marquee-reverse 25s linear infinite",
-        'marquee-reverse-slow': "marquee-reverse 40s linear infinite",
-
-        // 🔄 Spin
-        'spin-slow': "spin 15s linear infinite",
-        'spin-reverse': "spin-reverse 15s linear infinite",
-
-        // 🌈 Gradient bergerak
-        'gradient-x': 'gradient-x 8s ease infinite',
-        'gradient-y': 'gradient-y 8s ease infinite',
-        'gradient-xy': 'gradient-xy 12s ease infinite',
-
-        // 🌊 Wave
-        'wave-slow': 'wave 20s linear infinite',
-        'wave-fast': 'wave 8s linear infinite',
+        padding: { DEFAULT: "1.25rem", sm: "1.5rem", lg: "2rem" },
+        screens: { "2xl": "1280px" },
       },
 
       fontSize: {
-        'editorial-h1': 'clamp(2rem, 5vw, 4rem)',
-        'editorial-h2': 'clamp(1.5rem, 4vw, 3rem)',
-        'editorial-p': 'clamp(1rem, 1.5vw, 1.25rem)',
-      },
-      letterSpacing: {
-        tightest: '-0.02em',
-      },
-      lineHeight: {
-        none: '1',
-        tight: '1.2',
+        display: ["clamp(2.25rem, 5vw, 4rem)", { lineHeight: "1.08", letterSpacing: "-0.03em" }],
+        h2: ["clamp(1.75rem, 3.2vw, 2.5rem)", { lineHeight: "1.15", letterSpacing: "-0.02em" }],
+        lead: ["clamp(1rem, 1.4vw, 1.175rem)", { lineHeight: "1.7" }],
       },
 
       boxShadow: {
-        'brand-glow': '0 0 20px rgba(50, 77, 161, 0.4)',
-        'glass': '0 8px 32px rgba(0,0,0,0.1)',
-        'glow-blue': '0 0 25px rgba(6,71,163,0.35)',
-        'glow-yellow': '0 0 25px rgba(247,148,30,0.35)',
+        card: "0 1px 2px rgba(15,23,42,0.04), 0 4px 16px rgba(15,23,42,0.06)",
+        "card-hover": "0 2px 4px rgba(15,23,42,0.06), 0 16px 32px rgba(15,23,42,0.10)",
+        glow: "0 10px 30px -10px rgba(79,70,229,0.55)",
       },
 
-      // 🪄 Tambahan untuk layering
-      zIndex: {
-        '0': 0,
-        '10': 10,
-        '20': 20,
-        '30': 30,
-        '40': 40,
-        '50': 50,
+      keyframes: {
+        marquee: { "0%": { transform: "translateX(0%)" }, "100%": { transform: "translateX(-50%)" } },
+        "marquee-reverse": { "0%": { transform: "translateX(-50%)" }, "100%": { transform: "translateX(0%)" } },
+        "spin-reverse": { from: { transform: "rotate(360deg)" }, to: { transform: "rotate(0deg)" } },
+        float: { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-10px)" } },
+      },
+      animation: {
+        "marquee-fast": "marquee 11s linear infinite",
+        "marquee-medium": "marquee 18s linear infinite",
+        "marquee-reverse-slow": "marquee-reverse 30s linear infinite",
+        "spin-slow": "spin 10s linear infinite",
+        "spin-reverse": "spin-reverse 10s linear infinite",
+        float: "float 4s ease-in-out infinite",
       },
     },
   },
-  plugins: [
-    function ({ addUtilities }) {
-      addUtilities({
-        '.circle-fluid': {
-          width: 'clamp(7rem, 10vw, 10rem)',
-          height: 'clamp(7rem, 10vw, 10rem)',
-        },
-        '.logo-fluid': {
-          width: 'clamp(5rem, 8vw, 8rem)',
-          height: 'clamp(5rem, 8vw, 8rem)',
-        },
-        '.right-fluid': {
-          right: 'clamp(1rem, 5vw, 3rem)',
-        },
-        '.scale-lock': {
-          transform: 'scale(1)',
-          'transform-origin': 'top left',
-        },
-        '.btn-primary': {
-          '@apply bg-primary-blue hover:bg-blue-800 text-white px-8 py-4 rounded-lg text-editorial-p transition-all': {},
-        },
-        '.btn-secondary': {
-          '@apply bg-secondary-yellow hover:bg-yellow-600 text-white px-8 py-4 rounded-lg text-editorial-p transition-all': {},
-        },
-
-        // 🪟 Glass effect
-        '.glass': {
-          backgroundColor: 'rgba(255, 255, 255, 0.1)',
-          backdropFilter: 'blur(12px)',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
-          borderRadius: '1rem',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
-        },
-      })
-    }
-  ],
-}
+  plugins: [],
+};

@@ -2,6 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+  }
+  button,
+  select,
+  summary,
+  label[for],
+  [role="button"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  ::selection {
+    @apply bg-primary-100 text-primary-900;
+  }
 }
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-primary-600 text-white shadow-sm hover:bg-primary-700;
+  }
+  .btn-accent {
+    @apply btn bg-accent-500 text-ink hover:bg-accent-400;
+  }
+  .btn-ghost {
+    @apply btn bg-white text-ink ring-1 ring-slate-200 hover:bg-slate-50 hover:ring-slate-300;
+  }
+  .btn-lg {
+    @apply px-6 py-3.5 text-base;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-primary-50 px-3.5 py-1.5 text-sm font-semibold text-primary-700;
+  }
+  .section {
+    @apply py-20 lg:py-28;
+  }
+  .input {
+    @apply w-full rounded-xl border-0 bg-white px-4 py-3 text-[15px] text-ink shadow-sm ring-1 ring-slate-200 placeholder:text-ink-muted transition focus:outline-none focus:ring-2 focus:ring-primary-500;
+  }
+}
+
